@@ -6,7 +6,7 @@
 
 JMS Frontend is the shared workspace for the screens used by jewellery shop staff and administrators. The team will build one React application covering the sale of a jewellery item from product lookup and stock checks through billing and payment.
 
-**Current stage** · The folder structure is ready for all ten modules. This repository does not yet contain a runnable React application. Use the existing module folders and coordinate the shared app setup with the frontend lead.
+**Current stage** · The common React starter runs locally. All ten module folders are ready for development. Business screens are still to be built.
 
 ## Technology stack
 
@@ -16,6 +16,8 @@ JMS Frontend is the shared workspace for the screens used by jewellery shop staf
 | CSS | Layout, responsive screens and shared styles |
 | JavaScript | User interactions, validation and API requests using Fetch |
 | React | Reusable components and page composition using JSX |
+
+Node.js 24 and npm run the local tools. Vite and its React plugin handle JSX, development updates and builds. No additional UI framework is required.
 
 ## Architecture
 
@@ -44,7 +46,13 @@ A typical sale connects several modules. Staff find a customer, confirm an order
 JMS-frontend/
 ├── .gitignore                 Local files excluded from Git
 ├── README.md
+├── index.html                 Browser entry
+├── package.json               Dependencies and commands
+├── package-lock.json          Shared dependency versions
+├── vite.config.js             React plugin and local API proxy
 └── src/
+    ├── main.jsx                Mounts React
+    ├── App.jsx                 Shared entry and local page preview
     ├── shared/                 Common components and styles
     └── modules/
         ├── auth/
@@ -77,18 +85,29 @@ These examples show the intended file names. Empty directories contain a `.gitke
 
 ## Getting started
 
-To inspect the project, use Git and a code editor. Clone once and open the folder for your module.
+Install Git and Node.js 24 with npm. Clone once and run these commands from your terminal.
 
 ```sh
 git clone https://github.com/Rajan-roy/JMS-frontend.git
 cd JMS-frontend
+npm ci
+npm run dev
 ```
+
+Open [the local starter](http://127.0.0.1:5173/). You should see **React is running.** Stop the server with Ctrl+C. The starter works without Spring Boot.
+
+Run `npm run build` to create `dist/` and `npm run preview` to inspect the build. Do not commit `dist/` or `node_modules/`. Commit the lockfile with dependency changes.
+
+### Preview your module locally
+
+Create a page such as `src/modules/payments/pages/PaymentsPage.jsx` with a default React component export. Use a name ending in `Page.jsx`. Open `http://127.0.0.1:5173/?page=payments/PaymentsPage` after creating that file. Replace the module and page names for your task. The preview works only in development. It does not provide production routing or authentication. There is no need to edit App.jsx for individual previews.
 
 For an existing checkout, save any work first. Update your local main branch, then create a short-lived branch for your task. For example, a developer working on customer search would run
 
 ```sh
 git switch main
 git pull --ff-only origin main
+npm ci
 git switch -c feature/customers-search
 ```
 
@@ -98,6 +117,8 @@ Use `feature/<module>-<task>` for a feature or `fix/<module>-<issue>` for a fix.
 
 The [Java and Spring Boot application](https://github.com/satyamsingh1401/jewellery-shop-management-system) provides the REST APIs. When running it locally on the default port, open [Swagger UI](http://localhost:8080/swagger-ui.html) to check request fields, response formats and permissions.
 
+During development Vite forwards relative `/api` requests to `http://127.0.0.1:8080`. Production hosting needs its own API configuration.
+
 Keep requests in the module's services folder. Use the server's confirmed totals, payment status and permission checks. Keep passwords, private keys and customer data out of the repository.
 
 ## Team and contributions
@@ -106,7 +127,7 @@ Each backend module owner develops the corresponding frontend screens. Rajan Roy
 
 1. Find your existing module in the [module list](#modules). Put screens in `pages/`, reusable UI in `components/`, requests in `services/` and CSS in `styles/`.
 2. Keep changes inside your module. Discuss shared components and styles with the frontend lead before changing `src/shared/`.
-3. Review your diff and commit only the files for your task. Push your branch and open a pull request targeting `main`. Direct pushes to this repository require write access.
+3. Run `npm run build`. Review your diff and commit only the files for your task. Push your branch and open a pull request targeting `main`. Direct pushes to this repository require write access.
 4. Describe the change, affected APIs and checks performed. Include screenshots for visual changes and note any untested behavior. Use test data only.
 5. Ask another developer to review the pull request before merging. Coordinate testing with QA when the screen connects to other modules.
 
