@@ -1,12 +1,12 @@
 # Jewellery Shop Management System — Frontend
 
-[Module directory](#modules) · [Project structure](#project-structure) · [Team guide (PDF)](JMS-Frontend-Team-Guide.pdf) · [Spring Boot backend](https://github.com/satyamsingh1401/jewellery-shop-management-system)
+[Module directory](#modules) · [Project structure](#project-structure) · [Spring Boot backend](https://github.com/satyamsingh1401/jewellery-shop-management-system)
 
 ## Overview
 
 JMS Frontend is the shared workspace for the screens used by jewellery shop staff and administrators. The team will build one React application covering the sale of a jewellery item from product lookup and stock checks through billing and payment.
 
-**Project status** · The repository contains the agreed folder pattern for ten modules and a team guide. The React entry point, runnable setup and screens are still to be developed. There is no installation or start command yet.
+**Project status** · The repository contains the agreed folder pattern for ten modules. The React entry point, runnable setup and screens are still to be developed. There is no installation or start command yet.
 
 ## Technology stack
 
@@ -43,7 +43,6 @@ A typical sale connects several modules. Staff find a customer, confirm an order
 ```text
 JMS-frontend/
 ├── README.md
-├── JMS-Frontend-Team-Guide.pdf
 └── src/
     ├── shared/                 Common components and styles
     └── modules/
@@ -99,4 +98,4 @@ Keep requests in the module's services folder. Use the server's confirmed totals
 
 ## Team and contributions
 
-Each backend module owner develops the corresponding frontend screens. Rajan Roy coordinates shared frontend changes. The [team guide](JMS-Frontend-Team-Guide.pdf) lists proposed responsibilities, the common folder layout, review steps and QA handoff.
+Each backend module owner develops the corresponding frontend screens. Rajan Roy coordinates shared frontend changes.
