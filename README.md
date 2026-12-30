@@ -1,12 +1,12 @@
 # Jewellery Shop Management System — Frontend
 
-[Module directory](#modules) · [Project structure](#project-structure) · [Spring Boot backend](https://github.com/satyamsingh1401/jewellery-shop-management-system)
+[Getting started](#getting-started) · [Modules](#modules) · [Project structure](#project-structure) · [Team workflow](#team-and-contributions) · [Backend](https://github.com/satyamsingh1401/jewellery-shop-management-system)
 
 ## Overview
 
 JMS Frontend is the shared workspace for the screens used by jewellery shop staff and administrators. The team will build one React application covering the sale of a jewellery item from product lookup and stock checks through billing and payment.
 
-**Project status** · The repository contains the agreed folder pattern for ten modules. The React entry point, runnable setup and screens are still to be developed. There is no installation or start command yet.
+**Current stage** · The folder structure is ready for all ten modules. This repository does not yet contain a runnable React application. Use the existing module folders and coordinate the shared app setup with the frontend lead.
 
 ## Technology stack
 
@@ -42,6 +42,7 @@ A typical sale connects several modules. Staff find a customer, confirm an order
 
 ```text
 JMS-frontend/
+├── .gitignore                 Local files excluded from Git
 ├── README.md
 └── src/
     ├── shared/                 Common components and styles
@@ -83,12 +84,15 @@ git clone https://github.com/Rajan-roy/JMS-frontend.git
 cd JMS-frontend
 ```
 
-For an existing checkout, update a clean local main branch before starting a task.
+For an existing checkout, save any work first. Update your local main branch, then create a short-lived branch for your task. For example, a developer working on customer search would run
 
 ```sh
 git switch main
 git pull --ff-only origin main
+git switch -c feature/customers-search
 ```
+
+Use `feature/<module>-<task>` for a feature or `fix/<module>-<issue>` for a fix. Keep the module folder name unchanged.
 
 ## Backend integration
 
@@ -99,3 +103,23 @@ Keep requests in the module's services folder. Use the server's confirmed totals
 ## Team and contributions
 
 Each backend module owner develops the corresponding frontend screens. Rajan Roy coordinates shared frontend changes.
+
+1. Find your existing module in the [module list](#modules). Put screens in `pages/`, reusable UI in `components/`, requests in `services/` and CSS in `styles/`.
+2. Keep changes inside your module. Discuss shared components and styles with the frontend lead before changing `src/shared/`.
+3. Review your diff and commit only the files for your task. Push your branch and open a pull request targeting `main`. Direct pushes to this repository require write access.
+4. Describe the change, affected APIs and checks performed. Include screenshots for visual changes and note any untested behavior. Use test data only.
+5. Ask another developer to review the pull request before merging. Coordinate testing with QA when the screen connects to other modules.
+
+### Example submission
+
+For the customer search example, run these commands from the repository root after making your changes.
+
+```sh
+git status
+git add src/modules/customers/
+git diff --cached
+git commit -m "Add customer search by mobile number"
+git push -u origin feature/customers-search
+```
+
+[Open a pull request](https://github.com/Rajan-roy/JMS-frontend/compare) and select your branch.
