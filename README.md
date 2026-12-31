@@ -71,7 +71,7 @@ On Windows you can also copy and rename the folder in your editor. The empty `.g
 
 ## Review and merge
 
-Run `npm run build` and test your changes locally. Review the diff, commit your work and push your branch. Direct pushes to the repository require write access.
+Test your page in the browser and run `npm run build` locally. Review your changes and push to your **feature branch**. Coordinate changes to shared files with the team lead first.
 
 ```sh
 git add src/modules/your-module
@@ -80,4 +80,25 @@ git commit -m "Add your-module screens"
 git push -u origin feature/your-module
 ```
 
-Open a [pull request](https://github.com/Rajan-roy/JMS-frontend/compare) to main with screenshots and test steps. The team lead reviews the changes before merging. Other developers receive merged work when they update main. Coordinate changes to shared files with the lead first.
+Open a [pull request](https://github.com/Rajan-roy/JMS-frontend/compare) (PR) from your branch into `main`. Include a short summary, screenshots of UI changes and steps to test them.
+
+### Automatic build checks
+
+GitHub Actions runs **JMS frontend build** when you open or update a PR targeting `main` and after changes land on `main`. The [workflow](.github/workflows/frontend.yml) uses Node.js 24, installs dependencies from the lockfile with `npm ci` and runs `npm run build`. A passing build confirms the app compiles. Test the screens and API calls yourself.
+
+| What you see on the PR | What to do |
+| --- | --- |
+| Build pending | Wait for **JMS frontend build** to finish in the **Checks** tab. |
+| Build failed | Open the failed step in **Checks** or [Actions](https://github.com/Rajan-roy/JMS-frontend/actions). Fix the error, test locally and push to the same branch. The check runs again automatically. |
+| Branch behind `main` | Update your feature branch with the latest `main`, resolve any conflicts and wait for the new build. |
+| Checks passed, review required | Request review from `@Rajan-roy` and address any feedback on the same PR. |
+
+### Branch protection rules
+
+- **Everyone uses a PR.** Direct pushes, force pushes and deletion are blocked on `main`.
+- **Keep the branch up to date.** The latest changes must pass **JMS frontend build** before anyone can merge, including the repository owner.
+- **Get approval.** Team PRs require approval from [the code owner](.github/CODEOWNERS), `@Rajan-roy`. New commits that change the diff dismiss the previous approval. Request another review after your final push.
+- **Resolve review conversations** after addressing feedback. Leave the merge to the team lead.
+- **Owner exception.** Only `@Rajan-roy` can bypass the approval rule on a PR. Use this for the owner's own PRs. The build and branch protections still apply.
+
+After merge, update your local `main` before starting the next branch.
