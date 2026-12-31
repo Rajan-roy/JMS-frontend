@@ -8,4 +8,4 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-import './missing-ci-probe.js'
+// Temporary CI verification on the test branch only.
